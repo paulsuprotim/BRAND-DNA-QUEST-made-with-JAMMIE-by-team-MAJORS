@@ -1,0 +1,325 @@
+import { ArchetypeId, PersonalityArchetype, QuizQuestion } from '../types/quiz';
+
+export const ARCHETYPE_ORDER: ArchetypeId[] = [
+  'disruptor',
+  'visionary',
+  'connector',
+  'innovator',
+  'guardian',
+  'creator',
+  'strategist',
+  'explorer',
+];
+
+export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
+  disruptor: {
+    id: 'disruptor',
+    name: 'DISRUPTOR',
+    tagline: 'Built to rattle the status quo.',
+    description:
+      'Unapologetic, sharp, and allergic to safe compromises. You tear up stale industry rules and earn fierce loyalty from people ready for something fearless.',
+    keywords: ['Bold', 'Fearless', 'Revolutionary'],
+    motif: 'disruptor',
+    palette: {
+      cardBg: '#D7192F',
+      cardAccent: '#FFF4E2',
+      cardSecondary: '#FFB3C4',
+      cardText: '#FFF4E2',
+      cardMutedText: '#FFE2E6',
+      badgeBg: '#1E1412',
+      badgeText: '#FFF4E2',
+      surfaceTint: 'rgba(30, 20, 18, 0.22)',
+    },
+  },
+  visionary: {
+    id: 'visionary',
+    name: 'VISIONARY',
+    tagline: 'Painting tomorrow before anyone else sees it.',
+    description:
+      'You lead with big-picture imagination and magnetic conviction. People rally around your brand because you make an ambitious future feel tangible today.',
+    keywords: ['Imaginative', 'Ambitious', 'Future-Focused'],
+    motif: 'visionary',
+    palette: {
+      cardBg: '#3A1B4A',
+      cardAccent: '#F28C1B',
+      cardSecondary: '#FFB3C4',
+      cardText: '#FFF4E2',
+      cardMutedText: '#EADDF2',
+      badgeBg: '#F28C1B',
+      badgeText: '#1E1412',
+      surfaceTint: 'rgba(255, 244, 226, 0.12)',
+    },
+  },
+  connector: {
+    id: 'connector',
+    name: 'CONNECTOR',
+    tagline: 'Turning audiences into lifelong communities.',
+    description:
+      'Warm, human, and effortlessly welcoming. Your brand thrives on shared rituals, genuine dialogue, and making every customer feel right at home.',
+    keywords: ['Friendly', 'Human', 'Community-Driven'],
+    motif: 'connector',
+    palette: {
+      cardBg: '#FFB3C4',
+      cardAccent: '#D7192F',
+      cardSecondary: '#3A1B4A',
+      cardText: '#1E1412',
+      cardMutedText: '#4B222D',
+      badgeBg: '#1E1412',
+      badgeText: '#FFF4E2',
+      surfaceTint: 'rgba(255, 244, 226, 0.45)',
+    },
+  },
+  innovator: {
+    id: 'innovator',
+    name: 'INNOVATOR',
+    tagline: 'Solving hard problems with fresh invention.',
+    description:
+      'Restlessly curious and wired to experiment. Your brand wins by testing new ideas early and shipping clever breakthroughs that leave old habits behind.',
+    keywords: ['Inventive', 'Curious', 'Experimental'],
+    motif: 'innovator',
+    palette: {
+      cardBg: '#F28C1B',
+      cardAccent: '#1E1412',
+      cardSecondary: '#3A1B4A',
+      cardText: '#1E1412',
+      cardMutedText: '#3A2106',
+      badgeBg: '#1E1412',
+      badgeText: '#FFF4E2',
+      surfaceTint: 'rgba(255, 244, 226, 0.35)',
+    },
+  },
+  guardian: {
+    id: 'guardian',
+    name: 'GUARDIAN',
+    tagline: 'Earned trust through steady craftsmanship.',
+    description:
+      'Grounded, reliable, and fiercely protective of quality. While louder brands chase passing hype, you build enduring trust people count on every single day.',
+    keywords: ['Reliable', 'Secure', 'Trustworthy'],
+    motif: 'guardian',
+    palette: {
+      cardBg: '#1E1412',
+      cardAccent: '#F28C1B',
+      cardSecondary: '#FFB3C4',
+      cardText: '#FFF4E2',
+      cardMutedText: '#E2D4C0',
+      badgeBg: '#FFF4E2',
+      badgeText: '#1E1412',
+      surfaceTint: 'rgba(255, 244, 226, 0.1)',
+    },
+  },
+  creator: {
+    id: 'creator',
+    name: 'CREATOR',
+    tagline: 'Turning everyday moments into unmistakable art.',
+    description:
+      'Expressive, tactile, and overflowing with original taste. Every touchpoint—from packaging to copy—feels unmistakably yours, turning buyers into fans.',
+    keywords: ['Artistic', 'Expressive', 'Original'],
+    motif: 'creator',
+    palette: {
+      cardBg: '#FFF4E2',
+      cardAccent: '#D7192F',
+      cardSecondary: '#F28C1B',
+      cardText: '#1E1412',
+      cardMutedText: '#57403B',
+      badgeBg: '#D7192F',
+      badgeText: '#FFF4E2',
+      surfaceTint: 'rgba(215, 25, 47, 0.08)',
+    },
+  },
+  strategist: {
+    id: 'strategist',
+    name: 'STRATEGIST',
+    tagline: 'Clarity, precision, and compounding momentum.',
+    description:
+      'Analytical, sharp, and deeply intentional. You cut through noise with clear thinking, crisp positioning, and smart moves that make choosing you obvious.',
+    keywords: ['Analytical', 'Focused', 'Intelligent'],
+    motif: 'strategist',
+    palette: {
+      cardBg: '#2B1438',
+      cardAccent: '#FFB3C4',
+      cardSecondary: '#F28C1B',
+      cardText: '#FFF4E2',
+      cardMutedText: '#DFD2EA',
+      badgeBg: '#FFF4E2',
+      badgeText: '#1E1412',
+      surfaceTint: 'rgba(255, 179, 196, 0.14)',
+    },
+  },
+  explorer: {
+    id: 'explorer',
+    name: 'EXPLORER',
+    tagline: 'Chasing open horizons and fresh stories.',
+    description:
+      'Adventurous, independent, and endlessly curious. Your brand invites people off the beaten path and into fresh territory with contagious spirit.',
+    keywords: ['Adventurous', 'Independent', 'Curious'],
+    motif: 'explorer',
+    palette: {
+      cardBg: '#4D172B',
+      cardAccent: '#F28C1B',
+      cardSecondary: '#FFF4E2',
+      cardText: '#FFF4E2',
+      cardMutedText: '#F2D8E0',
+      badgeBg: '#F28C1B',
+      badgeText: '#1E1412',
+      surfaceTint: 'rgba(242, 140, 27, 0.18)',
+    },
+  },
+};
+
+export const QUIZ_QUESTIONS: QuizQuestion[] = [
+  {
+    id: 'ambition',
+    topic: 'Brand Ambition',
+    prompt: 'What is your brand’s boldest ambition right now?',
+    options: [
+      {
+        id: 'ambition_rewrite',
+        label: 'Rewrite the rules of our category',
+        detail: 'Challenge lazy defaults and stand out immediately.',
+        weights: { disruptor: 3, explorer: 1 },
+      },
+      {
+        id: 'ambition_future',
+        label: 'Define what the next decade looks like',
+        detail: 'Lead the market toward a bigger, brighter standard.',
+        weights: { visionary: 3, innovator: 1 },
+      },
+      {
+        id: 'ambition_beloved',
+        label: 'Build the most trusted, loved community',
+        detail: 'Become the go-to name people recommend to friends.',
+        weights: { connector: 2, guardian: 2 },
+      },
+      {
+        id: 'ambition_craft',
+        label: 'Out-craft and out-think the competition',
+        detail: 'Win through unmistakable taste or sharp execution.',
+        weights: { creator: 2, strategist: 2 },
+      },
+    ],
+  },
+  {
+    id: 'personality',
+    topic: 'Brand Personality',
+    prompt: 'If your brand walked into a crowded room, what energy would it bring?',
+    options: [
+      {
+        id: 'personality_electric',
+        label: 'Electric and impossible to ignore',
+        detail: 'High contrast, witty, and ready to spark debate.',
+        weights: { disruptor: 2, creator: 2 },
+      },
+      {
+        id: 'personality_warm',
+        label: 'Warm, magnetic, and welcoming',
+        detail: 'Pulls everyone into one lively conversation.',
+        weights: { connector: 3, explorer: 1 },
+      },
+      {
+        id: 'personality_composed',
+        label: 'Calm, sharp, and deeply assured',
+        detail: 'Quiet confidence backed by real substance.',
+        weights: { guardian: 2, strategist: 2 },
+      },
+      {
+        id: 'personality_curious',
+        label: 'Restless, bright, and full of ideas',
+        detail: 'Always sketching the next big experiment.',
+        weights: { innovator: 2, visionary: 2 },
+      },
+    ],
+  },
+  {
+    id: 'communication',
+    topic: 'Communication Style',
+    prompt: 'How does your brand naturally speak to its audience?',
+    options: [
+      {
+        id: 'comm_provocative',
+        label: 'Direct, punchy, and delightfully provocative',
+        detail: 'Short hooks that say what everyone else is thinking.',
+        weights: { disruptor: 3, strategist: 1 },
+      },
+      {
+        id: 'comm_poetic',
+        label: 'Playful, visual, and story-driven',
+        detail: 'Rich imagery, clever references, and expressive voice.',
+        weights: { creator: 3, visionary: 1 },
+      },
+      {
+        id: 'comm_conversational',
+        label: 'Honest, friendly, and conversational',
+        detail: 'Sounds like a smart friend texting you a tip.',
+        weights: { connector: 3, guardian: 1 },
+      },
+      {
+        id: 'comm_clarity',
+        label: 'Crisp, insightful, and forward-looking',
+        detail: 'Clear frameworks mixed with fresh discoveries.',
+        weights: { innovator: 2, explorer: 2 },
+      },
+    ],
+  },
+  {
+    id: 'strength',
+    topic: 'Biggest Strength',
+    prompt: 'What is your brand’s sharpest superpower?',
+    options: [
+      {
+        id: 'strength_invention',
+        label: 'Turning fresh ideas into smart solutions fast',
+        detail: 'You prototype and ship while others are still meeting.',
+        weights: { innovator: 3, disruptor: 1 },
+      },
+      {
+        id: 'strength_taste',
+        label: 'Distinctive aesthetic and creative direction',
+        detail: 'People recognize your work before seeing the logo.',
+        weights: { creator: 3, explorer: 1 },
+      },
+      {
+        id: 'strength_precision',
+        label: 'Strategic clarity and thoughtful execution',
+        detail: 'Every move connects to a larger, smart plan.',
+        weights: { strategist: 3, visionary: 1 },
+      },
+      {
+        id: 'strength_reliability',
+        label: 'Unshakeable quality and customer trust',
+        detail: 'You keep promises and earn fierce repeat loyalty.',
+        weights: { guardian: 3, connector: 1 },
+      },
+    ],
+  },
+  {
+    id: 'differentiator',
+    topic: 'Unique Edge',
+    prompt: 'Why do people choose your brand over everyone else?',
+    options: [
+      {
+        id: 'diff_adventure',
+        label: 'You take them somewhere new and exciting',
+        detail: 'Every launch feels like a fresh expedition.',
+        weights: { explorer: 3, creator: 1 },
+      },
+      {
+        id: 'diff_vision',
+        label: 'You stand for a future they want to belong to',
+        detail: 'Your mission feels bigger than a single product.',
+        weights: { visionary: 3, connector: 1 },
+      },
+      {
+        id: 'diff_smart',
+        label: 'You make complex things effortless and clear',
+        detail: 'Zero fluff—just sharper thinking and better results.',
+        weights: { strategist: 2, innovator: 2 },
+      },
+      {
+        id: 'diff_trust',
+        label: 'You combine real integrity with fearless honesty',
+        detail: 'No hype—just dependable craft with real backbone.',
+        weights: { guardian: 3, disruptor: 1 },
+      },
+    ],
+  },
+];

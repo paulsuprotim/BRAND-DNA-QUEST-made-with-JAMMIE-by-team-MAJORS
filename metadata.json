@@ -1,0 +1,6 @@
+{
+  "name": "BRAND DNA – Made with Jammie",
+  "description": "Discover your brand personality in 60 seconds with an interactive 5-question quiz and shareable 9:16 story cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
