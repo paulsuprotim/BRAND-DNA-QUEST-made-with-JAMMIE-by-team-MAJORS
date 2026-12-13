@@ -1,4 +1,4 @@
-import { ArchetypeId, PersonalityArchetype, QuizQuestion } from '../types/quiz';
+import { ArchetypeId, PersonalityArchetype, QuestCheckpoint } from '../types/quiz';
 
 export const ARCHETYPE_ORDER: ArchetypeId[] = [
   'disruptor',
@@ -16,9 +16,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'disruptor',
     name: 'DISRUPTOR',
     tagline: 'Built to rattle the status quo.',
+    personality: 'Bold, fearless, revolutionary.',
+    brandAttitude: 'Challenges conventions and creates change.',
+    brandVoice: 'Confident, direct and powerful.',
     description:
-      'Unapologetic, sharp, and allergic to safe compromises. You tear up stale industry rules and earn fierce loyalty from people ready for something fearless.',
+      'Unapologetic, sharp, and allergic to safe compromises. You rewrite stale category norms and earn fierce loyalty from people ready for fearless change.',
     keywords: ['Bold', 'Fearless', 'Revolutionary'],
+    coreStrength: 'Courageous positioning that cuts through crowded category noise immediately.',
+    creativeDirection:
+      'High-contrast editorial hooks, provocative category truths, and unmistakable campaign statements.',
+    nextStep:
+      'Write a sharp one-line manifesto naming the outdated rule your brand refuses to follow, then lead your next launch with it.',
     motif: 'disruptor',
     palette: {
       cardBg: '#D7192F',
@@ -35,9 +43,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'visionary',
     name: 'VISIONARY',
     tagline: 'Painting tomorrow before anyone else sees it.',
+    personality: 'Imaginative, ambitious, future-focused.',
+    brandAttitude: 'Thinks beyond the present.',
+    brandVoice: 'Inspirational, forward-looking and ambitious.',
     description:
       'You lead with big-picture imagination and magnetic conviction. People rally around your brand because you make an ambitious future feel tangible today.',
-    keywords: ['Imaginative', 'Ambitious', 'Future-Focused'],
+    keywords: ['Imaginative', 'Ambitious', 'Future-focused'],
+    coreStrength: 'Turning bold long-term possibilities into an inspiring rallying cry.',
+    creativeDirection:
+      'Sweepingly optimistic storytelling, future-forward product framing, and milestone-driven visuals.',
+    nextStep:
+      'Articulate the 3-year shift your customers are stepping into with you and anchor your hero headline around that destination.',
     motif: 'visionary',
     palette: {
       cardBg: '#3A1B4A',
@@ -54,9 +70,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'connector',
     name: 'CONNECTOR',
     tagline: 'Turning audiences into lifelong communities.',
+    personality: 'Friendly, human, community-driven.',
+    brandAttitude: 'Creates meaningful relationships.',
+    brandVoice: 'Warm, inclusive and relatable.',
     description:
-      'Warm, human, and effortlessly welcoming. Your brand thrives on shared rituals, genuine dialogue, and making every customer feel right at home.',
-    keywords: ['Friendly', 'Human', 'Community-Driven'],
+      'Warm, human, and effortlessly welcoming. Your brand thrives on shared rituals, genuine dialogue, and making every customer feel like they truly belong.',
+    keywords: ['Friendly', 'Human', 'Community-driven'],
+    coreStrength: 'Building deep trust, word-of-mouth warmth, and shared customer belonging.',
+    creativeDirection:
+      'Conversational creator stories, customer spotlights, interactive social rituals, and warm community touchpoints.',
+    nextStep:
+      'Host a recurring customer reply ritual or beta circle where buyers shape your next release together.',
     motif: 'connector',
     palette: {
       cardBg: '#FFB3C4',
@@ -73,9 +97,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'innovator',
     name: 'INNOVATOR',
     tagline: 'Solving hard problems with fresh invention.',
+    personality: 'Inventive, curious, experimental.',
+    brandAttitude: 'Finds new ways to solve problems.',
+    brandVoice: 'Intelligent, curious and progressive.',
     description:
-      'Restlessly curious and wired to experiment. Your brand wins by testing new ideas early and shipping clever breakthroughs that leave old habits behind.',
+      'Restlessly curious and wired to experiment. Your brand wins by prototyping early, questioning friction, and shipping breakthroughs people have never seen before.',
     keywords: ['Inventive', 'Curious', 'Experimental'],
+    coreStrength: 'Rapid experimentation that turns overlooked friction into clever breakthroughs.',
+    creativeDirection:
+      'Clean product-demo storytelling, behind-the-lab prototypes, and before-and-after problem breakdowns.',
+    nextStep:
+      'Ship a lightweight prototype or feature walkthrough to five target buyers this week and capture their raw reactions.',
     motif: 'innovator',
     palette: {
       cardBg: '#F28C1B',
@@ -92,9 +124,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'guardian',
     name: 'GUARDIAN',
     tagline: 'Earned trust through steady craftsmanship.',
+    personality: 'Reliable, responsible, trustworthy.',
+    brandAttitude: 'Builds confidence through consistency.',
+    brandVoice: 'Reassuring, clear and dependable.',
     description:
-      'Grounded, reliable, and fiercely protective of quality. While louder brands chase passing hype, you build enduring trust people count on every single day.',
-    keywords: ['Reliable', 'Secure', 'Trustworthy'],
+      'Grounded, dependable, and fiercely protective of quality. While louder brands chase passing hype, you build enduring confidence people count on every single day.',
+    keywords: ['Reliable', 'Responsible', 'Trustworthy'],
+    coreStrength: 'Unwavering consistency, clear promises, and transparent customer care.',
+    creativeDirection:
+      'Proof-led storefronts, clear guarantees, honest customer reviews, and calm, structured layouts.',
+    nextStep:
+      'Audit your checkout, guarantee copy, and support follow-ups so every promise feels rock-solid and unmistakable.',
     motif: 'guardian',
     palette: {
       cardBg: '#1E1412',
@@ -111,9 +151,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'creator',
     name: 'CREATOR',
     tagline: 'Turning everyday moments into unmistakable art.',
+    personality: 'Artistic, expressive, original.',
+    brandAttitude: 'Makes ideas memorable through creativity.',
+    brandVoice: 'Imaginative, expressive and distinctive.',
     description:
-      'Expressive, tactile, and overflowing with original taste. Every touchpoint—from packaging to copy—feels unmistakably yours, turning buyers into fans.',
+      'Expressive, tactile, and overflowing with original taste. Every touchpoint—from packaging to visual storytelling—turns everyday moments into something memorable.',
     keywords: ['Artistic', 'Expressive', 'Original'],
+    coreStrength: 'Unmistakable craft and creative signature that makes your brand instantly recognizable.',
+    creativeDirection:
+      'Rich visual storytelling, tactile packaging moments, bespoke art direction, and expressive copy.',
+    nextStep:
+      'Choose one signature visual motif or storytelling format and weave it across your storefront, reels, and unboxing.',
     motif: 'creator',
     palette: {
       cardBg: '#FFF4E2',
@@ -130,9 +178,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'strategist',
     name: 'STRATEGIST',
     tagline: 'Clarity, precision, and compounding momentum.',
+    personality: 'Analytical, focused, intelligent.',
+    brandAttitude: 'Uses thoughtful planning to achieve goals.',
+    brandVoice: 'Precise, clear and insightful.',
     description:
-      'Analytical, sharp, and deeply intentional. You cut through noise with clear thinking, crisp positioning, and smart moves that make choosing you obvious.',
+      'Analytical, sharp, and deeply intentional. You cut through noise with evidence-backed clarity, disciplined priorities, and smart moves that compound over time.',
     keywords: ['Analytical', 'Focused', 'Intelligent'],
+    coreStrength: 'Evidence-driven focus that puts every campaign and product move in the right sequence.',
+    creativeDirection:
+      'Sharp value comparisons, structured product-page messaging, clear frameworks, and measured testing.',
+    nextStep:
+      'Pick your single highest-leverage audience segment and test three crisp headline angles against real response data.',
     motif: 'strategist',
     palette: {
       cardBg: '#2B1438',
@@ -149,9 +205,17 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
     id: 'explorer',
     name: 'EXPLORER',
     tagline: 'Chasing open horizons and fresh stories.',
+    personality: 'Adventurous, independent, curious.',
+    brandAttitude: 'Seeks new experiences and opportunities.',
+    brandVoice: 'Energetic, curious and adventurous.',
     description:
-      'Adventurous, independent, and endlessly curious. Your brand invites people off the beaten path and into fresh territory with contagious spirit.',
+      'Adventurous, independent, and endlessly curious. Your brand invites people off the beaten path to discover fresh territory, unfamiliar ideas, and lively experiences.',
     keywords: ['Adventurous', 'Independent', 'Curious'],
+    coreStrength: 'Fearless curiosity that uncovers fresh audiences and unexpected product paths.',
+    creativeDirection:
+      'Discovery-led field notes, behind-the-scenes journeys, experiential campaigns, and kinetic pacing.',
+    nextStep:
+      'Enter one adjacent community or channel your competitors ignore and ask five people what feels missing there.',
     motif: 'explorer',
     palette: {
       cardBg: '#4D172B',
@@ -166,160 +230,155 @@ export const ARCHETYPES: Record<ArchetypeId, PersonalityArchetype> = {
   },
 };
 
-export const QUIZ_QUESTIONS: QuizQuestion[] = [
+export const QUEST_CHECKPOINTS: QuestCheckpoint[] = [
   {
-    id: 'ambition',
-    topic: 'Brand Ambition',
-    prompt: 'What is your brand’s boldest ambition right now?',
+    index: 1,
+    numberLabel: '01',
+    id: 'q1',
+    landmark: 'gateway',
+    title: 'The Gateway',
+    subtitle: 'First Steps Into the Market',
+    question: 'Your brand enters a crowded market. What does it do first?',
     options: [
-      {
-        id: 'ambition_rewrite',
-        label: 'Rewrite the rules of our category',
-        detail: 'Challenge lazy defaults and stand out immediately.',
-        weights: { disruptor: 3, explorer: 1 },
-      },
-      {
-        id: 'ambition_future',
-        label: 'Define what the next decade looks like',
-        detail: 'Lead the market toward a bigger, brighter standard.',
-        weights: { visionary: 3, innovator: 1 },
-      },
-      {
-        id: 'ambition_beloved',
-        label: 'Build the most trusted, loved community',
-        detail: 'Become the go-to name people recommend to friends.',
-        weights: { connector: 2, guardian: 2 },
-      },
-      {
-        id: 'ambition_craft',
-        label: 'Out-craft and out-think the competition',
-        detail: 'Win through unmistakable taste or sharp execution.',
-        weights: { creator: 2, strategist: 2 },
-      },
+      { letter: 'A', text: 'Challenge the existing rules.', archetype: 'disruptor' },
+      { letter: 'B', text: 'Show people a better future.', archetype: 'visionary' },
+      { letter: 'C', text: 'Build a strong community.', archetype: 'connector' },
+      { letter: 'D', text: 'Introduce a completely new solution.', archetype: 'innovator' },
     ],
   },
   {
-    id: 'personality',
-    topic: 'Brand Personality',
-    prompt: 'If your brand walked into a crowded room, what energy would it bring?',
+    index: 2,
+    numberLabel: '02',
+    id: 'q2',
+    landmark: 'village',
+    title: 'The Customer Village',
+    subtitle: 'How Care Shows Up',
+    question: 'A customer reports a problem. How does your brand respond?',
     options: [
-      {
-        id: 'personality_electric',
-        label: 'Electric and impossible to ignore',
-        detail: 'High contrast, witty, and ready to spark debate.',
-        weights: { disruptor: 2, creator: 2 },
-      },
-      {
-        id: 'personality_warm',
-        label: 'Warm, magnetic, and welcoming',
-        detail: 'Pulls everyone into one lively conversation.',
-        weights: { connector: 3, explorer: 1 },
-      },
-      {
-        id: 'personality_composed',
-        label: 'Calm, sharp, and deeply assured',
-        detail: 'Quiet confidence backed by real substance.',
-        weights: { guardian: 2, strategist: 2 },
-      },
-      {
-        id: 'personality_curious',
-        label: 'Restless, bright, and full of ideas',
-        detail: 'Always sketching the next big experiment.',
-        weights: { innovator: 2, visionary: 2 },
-      },
+      { letter: 'A', text: 'Fix it transparently and reassure them.', archetype: 'guardian' },
+      { letter: 'B', text: 'Design a more thoughtful experience.', archetype: 'creator' },
+      { letter: 'C', text: 'Find the root cause and prioritise the fix.', archetype: 'strategist' },
+      { letter: 'D', text: 'Explore an alternative solution.', archetype: 'explorer' },
     ],
   },
   {
-    id: 'communication',
-    topic: 'Communication Style',
-    prompt: 'How does your brand naturally speak to its audience?',
+    index: 3,
+    numberLabel: '03',
+    id: 'q3',
+    landmark: 'market',
+    title: 'The Creative Market',
+    subtitle: 'Launch Day Energy',
+    question: 'Your brand is launching a new product. What is its approach?',
     options: [
-      {
-        id: 'comm_provocative',
-        label: 'Direct, punchy, and delightfully provocative',
-        detail: 'Short hooks that say what everyone else is thinking.',
-        weights: { disruptor: 3, strategist: 1 },
-      },
-      {
-        id: 'comm_poetic',
-        label: 'Playful, visual, and story-driven',
-        detail: 'Rich imagery, clever references, and expressive voice.',
-        weights: { creator: 3, visionary: 1 },
-      },
-      {
-        id: 'comm_conversational',
-        label: 'Honest, friendly, and conversational',
-        detail: 'Sounds like a smart friend texting you a tip.',
-        weights: { connector: 3, guardian: 1 },
-      },
-      {
-        id: 'comm_clarity',
-        label: 'Crisp, insightful, and forward-looking',
-        detail: 'Clear frameworks mixed with fresh discoveries.',
-        weights: { innovator: 2, explorer: 2 },
-      },
+      { letter: 'A', text: 'Make a bold statement that challenges the category.', archetype: 'disruptor' },
+      { letter: 'B', text: 'Build a distinctive visual story.', archetype: 'creator' },
+      { letter: 'C', text: 'Plan a focused launch using audience insights.', archetype: 'strategist' },
+      { letter: 'D', text: 'Invite the community to experience it together.', archetype: 'connector' },
     ],
   },
   {
-    id: 'strength',
-    topic: 'Biggest Strength',
-    prompt: 'What is your brand’s sharpest superpower?',
+    index: 4,
+    numberLabel: '04',
+    id: 'q4',
+    landmark: 'bridge',
+    title: 'The Future Bridge',
+    subtitle: 'Across Tomorrow’s Horizon',
+    question: 'What future does your brand want to build?',
     options: [
-      {
-        id: 'strength_invention',
-        label: 'Turning fresh ideas into smart solutions fast',
-        detail: 'You prototype and ship while others are still meeting.',
-        weights: { innovator: 3, disruptor: 1 },
-      },
-      {
-        id: 'strength_taste',
-        label: 'Distinctive aesthetic and creative direction',
-        detail: 'People recognize your work before seeing the logo.',
-        weights: { creator: 3, explorer: 1 },
-      },
-      {
-        id: 'strength_precision',
-        label: 'Strategic clarity and thoughtful execution',
-        detail: 'Every move connects to a larger, smart plan.',
-        weights: { strategist: 3, visionary: 1 },
-      },
-      {
-        id: 'strength_reliability',
-        label: 'Unshakeable quality and customer trust',
-        detail: 'You keep promises and earn fierce repeat loyalty.',
-        weights: { guardian: 3, connector: 1 },
-      },
+      { letter: 'A', text: 'A future that changes how people imagine things.', archetype: 'visionary' },
+      { letter: 'B', text: 'A future full of new inventions.', archetype: 'innovator' },
+      { letter: 'C', text: 'A future where people can always rely on us.', archetype: 'guardian' },
+      { letter: 'D', text: 'A future filled with new places and experiences.', archetype: 'explorer' },
     ],
   },
   {
-    id: 'differentiator',
-    topic: 'Unique Edge',
-    prompt: 'Why do people choose your brand over everyone else?',
+    index: 5,
+    numberLabel: '05',
+    id: 'q5',
+    landmark: 'garden',
+    title: 'The Promise Garden',
+    subtitle: 'The Feeling You Leave Behind',
+    question: 'What should people feel when they experience your brand?',
     options: [
-      {
-        id: 'diff_adventure',
-        label: 'You take them somewhere new and exciting',
-        detail: 'Every launch feels like a fresh expedition.',
-        weights: { explorer: 3, creator: 1 },
-      },
-      {
-        id: 'diff_vision',
-        label: 'You stand for a future they want to belong to',
-        detail: 'Your mission feels bigger than a single product.',
-        weights: { visionary: 3, connector: 1 },
-      },
-      {
-        id: 'diff_smart',
-        label: 'You make complex things effortless and clear',
-        detail: 'Zero fluff—just sharper thinking and better results.',
-        weights: { strategist: 2, innovator: 2 },
-      },
-      {
-        id: 'diff_trust',
-        label: 'You combine real integrity with fearless honesty',
-        detail: 'No hype—just dependable craft with real backbone.',
-        weights: { guardian: 3, disruptor: 1 },
-      },
+      { letter: 'A', text: 'They feel like they belong.', archetype: 'connector' },
+      { letter: 'B', text: 'They know they can rely on us.', archetype: 'guardian' },
+      { letter: 'C', text: 'They experience originality in every detail.', archetype: 'creator' },
+      { letter: 'D', text: 'They see a brand that challenges the usual way.', archetype: 'disruptor' },
+    ],
+  },
+  {
+    index: 6,
+    numberLabel: '06',
+    id: 'q6',
+    landmark: 'station',
+    title: 'The Strategy Station',
+    subtitle: 'Crossroads of Opportunity',
+    question: 'Your brand discovers an unexpected opportunity. What does it do?',
+    options: [
+      { letter: 'A', text: 'Compare the evidence and create a clear plan.', archetype: 'strategist' },
+      { letter: 'B', text: 'Explore unfamiliar routes and learn along the way.', archetype: 'explorer' },
+      { letter: 'C', text: 'Choose the opportunity with the biggest long-term potential.', archetype: 'visionary' },
+      { letter: 'D', text: 'Build a small prototype and test it.', archetype: 'innovator' },
+    ],
+  },
+  {
+    index: 7,
+    numberLabel: '07',
+    id: 'q7',
+    landmark: 'tower',
+    title: 'The Challenge Tower',
+    subtitle: 'Tested by Feedback',
+    question: 'Your brand receives critical feedback. What happens next?',
+    options: [
+      { letter: 'A', text: 'Respond boldly and challenge old expectations.', archetype: 'disruptor' },
+      { letter: 'B', text: 'Own the issue and make things right.', archetype: 'guardian' },
+      { letter: 'C', text: 'Study the feedback and fix the root cause.', archetype: 'strategist' },
+      { letter: 'D', text: 'Reimagine the experience creatively.', archetype: 'creator' },
+    ],
+  },
+  {
+    index: 8,
+    numberLabel: '08',
+    id: 'q8',
+    landmark: 'forest',
+    title: 'The Discovery Forest',
+    subtitle: 'Untapped Territory',
+    question: 'Your brand wants to reach a completely new audience. What is the first move?',
+    options: [
+      { letter: 'A', text: 'Start conversations and build relationships.', archetype: 'connector' },
+      { letter: 'B', text: 'Discover what matters in their world.', archetype: 'explorer' },
+      { letter: 'C', text: 'Create a fresh experience for them.', archetype: 'innovator' },
+      { letter: 'D', text: 'Show them a future they could be part of.', archetype: 'visionary' },
+    ],
+  },
+  {
+    index: 9,
+    numberLabel: '09',
+    id: 'q9',
+    landmark: 'workshop',
+    title: 'The Innovation Workshop',
+    subtitle: 'Breaking Creative Friction',
+    question: 'Your creative team feels stuck. How does your brand move forward?',
+    options: [
+      { letter: 'A', text: 'Sketch a new visual story.', archetype: 'creator' },
+      { letter: 'B', text: 'Break the challenge into steps and priorities.', archetype: 'strategist' },
+      { letter: 'C', text: 'Check quality and protect consistency.', archetype: 'guardian' },
+      { letter: 'D', text: 'Try an unfamiliar approach.', archetype: 'explorer' },
+    ],
+  },
+  {
+    index: 10,
+    numberLabel: '10',
+    id: 'q10',
+    landmark: 'summit',
+    title: 'The Legacy Summit',
+    subtitle: 'What Endures at the Peak',
+    question: 'What should your brand be remembered for?',
+    options: [
+      { letter: 'A', text: 'Changing the rules of its category.', archetype: 'disruptor' },
+      { letter: 'B', text: 'Inspiring people towards a bigger future.', archetype: 'visionary' },
+      { letter: 'C', text: 'Building a community that grows together.', archetype: 'connector' },
+      { letter: 'D', text: 'Creating a solution people have never seen before.', archetype: 'innovator' },
     ],
   },
 ];

@@ -1,0 +1,276 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything unless explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == 'paulsuprotim369@gmail.com' ||
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidAnalyticsEvent(data) {
+      return data.keys().hasAll([
+          'sessionId',
+          'visitorId',
+          'eventType',
+          'genre',
+          'referralId',
+          'campaignSource',
+          'resultCategory',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'sessionId',
+          'visitorId',
+          'eventType',
+          'genre',
+          'referralId',
+          'campaignSource',
+          'resultCategory',
+          'createdAt'
+        ]) &&
+        data.sessionId is string &&
+        data.sessionId.size() >= 8 &&
+        data.sessionId.size() <= 64 &&
+        data.sessionId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.visitorId is string &&
+        data.visitorId.size() >= 8 &&
+        data.visitorId.size() <= 64 &&
+        data.visitorId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.eventType in [
+          'page_view',
+          'journey_started',
+          'checkpoint_reached',
+          'answer_selected',
+          'brand_spark_collected',
+          'quest_completed',
+          'archetype_revealed',
+          'result_shared',
+          'result_downloaded',
+          'referral_visit',
+          'referral_quest_completed',
+          'jammie_section_viewed',
+          'jammie_website_clicked',
+          'waitlist_clicked'
+        ] &&
+        data.genre in ['quest', 'idea', 'brand', 'none'] &&
+        data.referralId is string &&
+        data.referralId.size() <= 64 &&
+        data.referralId.matches('^[a-zA-Z0-9_\\-]*$') &&
+        data.campaignSource is string &&
+        data.campaignSource.size() <= 64 &&
+        data.campaignSource.matches('^[a-zA-Z0-9_.\\- ]*$') &&
+        data.resultCategory is string &&
+        data.resultCategory.size() <= 80 &&
+        data.resultCategory.matches('^[a-zA-Z0-9_.:\\- ]*$') &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidReferralClaim(data) {
+      return data.keys().hasAll(['referrerId', 'visitorId', 'genre', 'createdAt']) &&
+        data.keys().hasOnly(['referrerId', 'visitorId', 'genre', 'createdAt']) &&
+        data.referrerId is string &&
+        data.referrerId.size() >= 8 &&
+        data.referrerId.size() <= 64 &&
+        data.referrerId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.visitorId is string &&
+        data.visitorId.size() >= 8 &&
+        data.visitorId.size() <= 64 &&
+        data.visitorId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.genre in ['quest', 'idea', 'brand'] &&
+        data.createdAt is timestamp;
+    }
+
+    function expectedMilestone(count) {
+      return count >= 50 ? 'the_legend_maker' :
+        count >= 25 ? 'the_growth_catalyst' :
+        count >= 15 ? 'the_brand_ambassador' :
+        count >= 10 ? 'the_amplifier' :
+        count >= 5 ? 'the_spark' : 'none';
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.keys().hasAll([
+          'participantId',
+          'alias',
+          'isPublic',
+          'latestGenre',
+          'latestResultTitle',
+          'ideaCompletions',
+          'brandCompletions',
+          'verifiedReferrals',
+          'highestMilestone',
+          'lastVerifiedVisitorId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'participantId',
+          'alias',
+          'isPublic',
+          'latestGenre',
+          'latestResultTitle',
+          'ideaCompletions',
+          'brandCompletions',
+          'verifiedReferrals',
+          'highestMilestone',
+          'lastVerifiedVisitorId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.participantId is string &&
+        data.participantId.size() >= 8 &&
+        data.participantId.size() <= 64 &&
+        data.participantId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.alias is string &&
+        data.alias.size() >= 2 &&
+        data.alias.size() <= 36 &&
+        data.isPublic is bool &&
+        data.latestGenre in ['quest', 'idea', 'brand', 'none'] &&
+        data.latestResultTitle is string &&
+        data.latestResultTitle.size() <= 80 &&
+        data.ideaCompletions is int &&
+        data.ideaCompletions >= 0 &&
+        data.ideaCompletions <= 1000 &&
+        data.brandCompletions is int &&
+        data.brandCompletions >= 0 &&
+        data.brandCompletions <= 1000 &&
+        data.verifiedReferrals is int &&
+        data.verifiedReferrals >= 0 &&
+        data.verifiedReferrals <= 100000 &&
+        data.highestMilestone in [
+          'none',
+          'the_spark',
+          'the_amplifier',
+          'the_brand_ambassador',
+          'the_growth_catalyst',
+          'the_legend_maker'
+        ] &&
+        data.highestMilestone == expectedMilestone(data.verifiedReferrals) &&
+        data.lastVerifiedVisitorId is string &&
+        data.lastVerifiedVisitorId.size() <= 64 &&
+        data.lastVerifiedVisitorId.matches('^[a-zA-Z0-9_\\-]*$') &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function hasAtomicReferralClaim(participantId) {
+      return incoming().lastVerifiedVisitorId.size() >= 8 &&
+        incoming().lastVerifiedVisitorId != participantId &&
+        !exists(/databases/$(database)/documents/referral_claims/$(participantId + '__' + incoming().lastVerifiedVisitorId)) &&
+        existsAfter(/databases/$(database)/documents/referral_claims/$(participantId + '__' + incoming().lastVerifiedVisitorId));
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string &&
+        data.email.size() >= 5 &&
+        data.email.size() <= 120 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(uid) && isValidAdminUser(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /analytics_events/{eventId} {
+      allow create: if isValidId(eventId) &&
+        isValidAnalyticsEvent(incoming()) &&
+        incoming().createdAt == request.time;
+      allow get, list: if isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    match /referral_claims/{claimId} {
+      allow create: if isValidId(claimId) &&
+        isValidReferralClaim(incoming()) &&
+        incoming().referrerId != incoming().visitorId &&
+        claimId == (incoming().referrerId + '__' + incoming().visitorId) &&
+        incoming().createdAt == request.time;
+      allow get, list: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /leaderboard_entries/{participantId} {
+      allow get: if isValidId(participantId);
+      allow list: if resource.data.isPublic == true || isAdmin();
+      allow create: if isValidId(participantId) &&
+        isValidLeaderboardEntry(incoming()) &&
+        incoming().participantId == participantId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (incoming().verifiedReferrals == 0 && incoming().lastVerifiedVisitorId == '') ||
+          (incoming().verifiedReferrals == 1 && hasAtomicReferralClaim(participantId))
+        );
+      allow update: if isValidId(participantId) &&
+        isValidLeaderboardEntry(incoming()) &&
+        incoming().participantId == existing().participantId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'alias',
+              'isPublic',
+              'latestGenre',
+              'latestResultTitle',
+              'ideaCompletions',
+              'brandCompletions',
+              'updatedAt'
+            ]) &&
+            incoming().verifiedReferrals == existing().verifiedReferrals &&
+            incoming().ideaCompletions >= existing().ideaCompletions &&
+            incoming().ideaCompletions <= existing().ideaCompletions + 1 &&
+            incoming().brandCompletions >= existing().brandCompletions &&
+            incoming().brandCompletions <= existing().brandCompletions + 1
+          ) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'verifiedReferrals',
+              'highestMilestone',
+              'lastVerifiedVisitorId',
+              'updatedAt'
+            ]) &&
+            incoming().verifiedReferrals == existing().verifiedReferrals + 1 &&
+            hasAtomicReferralClaim(participantId)
+          )
+        );
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -5,27 +5,24 @@ import {
   playActionClickSound,
   playOptionSelectSound,
   playRevealSound,
+  playSparkCollectSound,
   playTransitionSound,
   setSoundMuted,
   toggleSoundMuted,
 } from './soundEffects';
 
-test('sound mute state toggles cleanly and sound functions are safe no-ops in Node', () => {
-  setSoundMuted(false);
+test('sound defaults to muted (off by default), toggles cleanly, and is safe in Node', () => {
+  assert.equal(isSoundMuted(), true);
+  assert.equal(toggleSoundMuted(), false);
   assert.equal(isSoundMuted(), false);
+  setSoundMuted(true);
+  assert.equal(isSoundMuted(), true);
 
   assert.doesNotThrow(() => {
     playOptionSelectSound();
+    playSparkCollectSound();
     playTransitionSound('forward');
-    playTransitionSound('back');
-    playRevealSound();
     playActionClickSound();
+    playRevealSound();
   });
-
-  const next = toggleSoundMuted();
-  assert.equal(next, true);
-  assert.equal(isSoundMuted(), true);
-
-  setSoundMuted(false);
-  assert.equal(isSoundMuted(), false);
 });

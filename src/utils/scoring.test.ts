@@ -1,51 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ARCHETYPE_ORDER, QUIZ_QUESTIONS } from '../data/brandDna';
-import { ArchetypeId, QuizAnswers } from '../types/quiz';
+import { ARCHETYPE_ORDER, QUEST_CHECKPOINTS } from '../data/brandDna';
+import { ArchetypeId, QuestAnswers, QuestOptionLetter } from '../types/quiz';
 import {
-  buildShareUrl,
-  calculateBrandDna,
-  isQuizComplete,
-  parseSharedResultParam,
+  buildBrandDnaQuestResult,
+  buildQuestShareUrl,
+  calculateQuestBrandDna,
+  decodeQuestAnswers,
+  encodeQuestAnswers,
+  isQuestComplete,
 } from './scoring';
 
-test('deterministic scoring returns identical result for identical answers', () => {
-  const answers: QuizAnswers = {
-    ambition: 'ambition_rewrite',
-    personality: 'personality_electric',
-    communication: 'comm_provocative',
-    strength: 'strength_invention',
-    differentiator: 'diff_trust',
-  };
-
-  const first = calculateBrandDna(answers);
-  const second = calculateBrandDna(answers);
-
-  assert.equal(first.archetype.id, 'disruptor');
-  assert.equal(second.archetype.id, 'disruptor');
-  assert.deepEqual(first.scores, second.scores);
-});
-
-test('predictable tie-breaking favors primary weight hit count before canonical order', () => {
-  // Choose a combination where two archetypes tie on total points, verifying repeatability
-  const answers: QuizAnswers = {
-    ambition: 'ambition_beloved', // connector: 2, guardian: 2
-    personality: 'personality_composed', // guardian: 2, strategist: 2
-    communication: 'comm_conversational', // connector: 3, guardian: 1
-    strength: 'strength_precision', // strategist: 3, visionary: 1
-    differentiator: 'diff_smart', // strategist: 2, innovator: 2
-  };
-  // Totals: strategist = 2+3+2 = 7 (3 primary hits), guardian = 2+2+1 = 5, connector = 2+3 = 5
-  const res = calculateBrandDna(answers);
-  assert.equal(res.archetype.id, 'strategist');
-
-  // Empty answers resolve predictably to the canonical first archetype
-  const emptyRes = calculateBrandDna({});
-  assert.equal(emptyRes.archetype.id, ARCHETYPE_ORDER[0]);
-});
-
-test('all 8 archetypes are reachable across valid quiz answer combinations', () => {
-  const seen = new Set<ArchetypeId>();
+test('each of the 8 archetypes appears in exactly 5 answer mappings across all 10 checkpoints', () => {
   const counts: Record<ArchetypeId, number> = {
     disruptor: 0,
     visionary: 0,
@@ -57,67 +23,105 @@ test('all 8 archetypes are reachable across valid quiz answer combinations', () 
     explorer: 0,
   };
 
-  const [q0, q1, q2, q3, q4] = QUIZ_QUESTIONS;
-
-  for (const o0 of q0.options) {
-    for (const o1 of q1.options) {
-      for (const o2 of q2.options) {
-        for (const o3 of q3.options) {
-          for (const o4 of q4.options) {
-            const answers: QuizAnswers = {
-              [q0.id]: o0.id,
-              [q1.id]: o1.id,
-              [q2.id]: o2.id,
-              [q3.id]: o3.id,
-              [q4.id]: o4.id,
-            };
-            const { archetype } = calculateBrandDna(answers);
-            seen.add(archetype.id);
-            counts[archetype.id] += 1;
-          }
-        }
-      }
+  assert.equal(QUEST_CHECKPOINTS.length, 10);
+  for (const cp of QUEST_CHECKPOINTS) {
+    assert.equal(cp.options.length, 4);
+    for (const opt of cp.options) {
+      counts[opt.archetype] += 1;
     }
   }
 
   for (const id of ARCHETYPE_ORDER) {
-    assert.ok(seen.has(id), `Expected archetype "${id}" to be reachable`);
-    assert.ok(
-      counts[id] >= 25,
-      `Expected archetype "${id}" to have healthy coverage, got ${counts[id]}`
-    );
+    assert.equal(counts[id], 5, `${id} should appear exactly 5 times`);
   }
 });
 
-test('isQuizComplete validates all 5 answers accurately', () => {
-  assert.equal(isQuizComplete({}), false);
-  assert.equal(
-    isQuizComplete({
-      ambition: 'ambition_rewrite',
-      personality: 'personality_electric',
-    }),
-    false
-  );
-  assert.equal(
-    isQuizComplete({
-      ambition: 'ambition_rewrite',
-      personality: 'personality_electric',
-      communication: 'comm_provocative',
-      strength: 'strength_invention',
-      differentiator: 'diff_adventure',
-    }),
-    true
-  );
+test('all 8 archetypes are obtainable as primary archetype with tailored answer combinations', () => {
+  const combinations: Record<ArchetypeId, QuestAnswers> = {
+    disruptor: { q1: 'A', q2: 'A', q3: 'A', q4: 'B', q5: 'D', q6: 'A', q7: 'A', q8: 'C', q9: 'D', q10: 'A' },
+    visionary: { q1: 'B', q2: 'B', q3: 'C', q4: 'A', q5: 'A', q6: 'C', q7: 'B', q8: 'D', q9: 'C', q10: 'B' },
+    connector: { q1: 'C', q2: 'C', q3: 'D', q4: 'D', q5: 'A', q6: 'D', q7: 'C', q8: 'A', q9: 'B', q10: 'C' },
+    innovator: { q1: 'D', q2: 'D', q3: 'B', q4: 'B', q5: 'B', q6: 'D', q7: 'D', q8: 'C', q9: 'A', q10: 'D' },
+    guardian: { q1: 'A', q2: 'A', q3: 'B', q4: 'C', q5: 'B', q6: 'C', q7: 'B', q8: 'A', q9: 'C', q10: 'C' },
+    creator: { q1: 'B', q2: 'B', q3: 'B', q4: 'C', q5: 'C', q6: 'D', q7: 'D', q8: 'A', q9: 'A', q10: 'B' },
+    strategist: { q1: 'C', q2: 'C', q3: 'C', q4: 'A', q5: 'A', q6: 'A', q7: 'C', q8: 'B', q9: 'B', q10: 'D' },
+    explorer: { q1: 'D', q2: 'D', q3: 'A', q4: 'D', q5: 'C', q6: 'B', q7: 'B', q8: 'B', q9: 'D', q10: 'C' },
+  };
+
+  for (const target of ARCHETYPE_ORDER) {
+    const res = calculateQuestBrandDna(combinations[target]);
+    assert.equal(res.primary.id, target, `expected ${target} as primary`);
+    assert.notEqual(res.secondary.id, res.primary.id);
+  }
 });
 
-test('parseSharedResultParam parses valid archetypes case-insensitively and rejects invalid ones', () => {
-  assert.equal(parseSharedResultParam('?result=visionary'), 'visionary');
-  assert.equal(parseSharedResultParam('?result=CONNECTOR'), 'connector');
-  assert.equal(parseSharedResultParam('?result=unknown'), null);
-  assert.equal(parseSharedResultParam(''), null);
+test('tie-breaking uses the most recently selected answer associated with tied archetypes', () => {
+  // Tie 2-2 between Guardian (Q2A, Q9C -> last=9) and Innovator (Q1D, Q10D -> last=10)
+  // Other points max 1 each.
+  const answersInnovatorWins: QuestAnswers = {
+    q1: 'D', // innovator (1, last=1)
+    q2: 'A', // guardian (1, last=2)
+    q3: 'B', // creator (1)
+    q4: 'D', // explorer (1)
+    q5: 'A', // connector (1)
+    q6: 'A', // strategist (1)
+    q7: 'A', // disruptor (1)
+    q8: 'D', // visionary (1)
+    q9: 'C', // guardian (2, last=9)
+    q10: 'D', // innovator (2, last=10)
+  };
+  const r1 = calculateQuestBrandDna(answersInnovatorWins);
+  assert.equal(r1.scores.innovator, 2);
+  assert.equal(r1.scores.guardian, 2);
+  assert.equal(r1.primary.id, 'innovator');
+  assert.equal(r1.secondary.id, 'guardian');
+
+  // Now reverse last-selected order: Guardian at Q9C (2, last=9) vs Connector at Q8A & Q1C (2, last=8)
+  const answersGuardianWins: QuestAnswers = {
+    q1: 'C', // connector (1, last=1)
+    q2: 'A', // guardian (1, last=2)
+    q3: 'B', // creator (1)
+    q4: 'D', // explorer (1)
+    q5: 'D', // disruptor (1)
+    q6: 'A', // strategist (1)
+    q7: 'D', // creator (2, wait make q7='C' strategist=2? No, keep unique max 2)
+    q8: 'A', // connector (2, last=8)
+    q9: 'C', // guardian (2, last=9)
+    q10: 'B', // visionary (1)
+  };
+  // Use q7: 'A' (disruptor=2 last=7) so connector=2(last 8), guardian=2(last 9), disruptor=2(last 7)
+  answersGuardianWins.q7 = 'A';
+  const r2 = calculateQuestBrandDna(answersGuardianWins);
+  assert.equal(r2.primary.id, 'guardian');
+  assert.equal(r2.secondary.id, 'connector');
 });
 
-test('buildShareUrl appends the result query parameter cleanly', () => {
-  const url = buildShareUrl('strategist', 'https://example.com/quiz');
-  assert.equal(url, 'https://example.com/quiz?result=strategist');
+test('scoring is completely deterministic and URL codec round-trips all 10 answers', () => {
+  const letters: QuestOptionLetter[] = ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B'];
+  const answers: QuestAnswers = {};
+  QUEST_CHECKPOINTS.forEach((cp, idx) => {
+    answers[cp.id] = letters[idx];
+  });
+
+  assert.equal(isQuestComplete(answers), true);
+  const encoded = encodeQuestAnswers(answers);
+  assert.equal(encoded, 'ABCDABCDAB');
+  const decoded = decodeQuestAnswers(encoded);
+  assert.deepEqual(decoded, answers);
+
+  const reportA = buildBrandDnaQuestResult(answers);
+  const reportB = buildBrandDnaQuestResult(answers);
+  assert.equal(reportA.primary.id, reportB.primary.id);
+  assert.equal(reportA.secondary.id, reportB.secondary.id);
+  assert.equal(reportA.personalizedSummary, reportB.personalizedSummary);
+
+  const shareUrl = buildQuestShareUrl({
+    primaryId: reportA.primary.id,
+    secondaryId: reportA.secondary.id,
+    encodedAnswers: encoded,
+    referralId: 'vis_test1234',
+  });
+  assert.ok(shareUrl.includes(`result=${reportA.primary.id}`));
+  assert.ok(shareUrl.includes(`secondary=${reportA.secondary.id}`));
+  assert.ok(shareUrl.includes('answers=ABCDABCDAB'));
 });

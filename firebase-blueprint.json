@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "Anonymous behavioral analytics event recorded during the Brand DNA hackathon experience.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "description": "Anonymous per-tab session identifier.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visitorId": {
+          "type": "string",
+          "description": "Anonymous browser visitor identifier.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "description": "Tracked funnel or engagement event type.",
+          "enum": [
+            "page_view",
+            "journey_started",
+            "checkpoint_reached",
+            "answer_selected",
+            "brand_spark_collected",
+            "quest_completed",
+            "archetype_revealed",
+            "result_shared",
+            "result_downloaded",
+            "referral_visit",
+            "referral_quest_completed",
+            "jammie_section_viewed",
+            "jammie_website_clicked",
+            "waitlist_clicked"
+          ]
+        },
+        "genre": {
+          "type": "string",
+          "description": "Selected experience genre context.",
+          "enum": ["quest", "idea", "brand", "none"]
+        },
+        "referralId": {
+          "type": "string",
+          "description": "Referring participant ID if the session entered via a referral link.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "campaignSource": {
+          "type": "string",
+          "description": "Traffic or campaign source label.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_.\\- ]*$"
+        },
+        "resultCategory": {
+          "type": "string",
+          "description": "Anonymous result category or archetype identifier.",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_.:\\- ]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the recorded event."
+        }
+      },
+      "required": [
+        "sessionId",
+        "visitorId",
+        "eventType",
+        "genre",
+        "referralId",
+        "campaignSource",
+        "resultCategory",
+        "createdAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Optional anonymous participant achievement and referral tally.",
+      "type": "object",
+      "properties": {
+        "participantId": {
+          "type": "string",
+          "description": "Anonymous participant identifier used for referral links.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "alias": {
+          "type": "string",
+          "description": "Anonymous display alias chosen by participant.",
+          "minLength": 2,
+          "maxLength": 36
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Whether the participant opted in to appear on public leaderboards."
+        },
+        "latestGenre": {
+          "type": "string",
+          "description": "Most recent completed quest or quiz genre.",
+          "enum": ["quest", "idea", "brand", "none"]
+        },
+        "latestResultTitle": {
+          "type": "string",
+          "description": "Title of most recent generated idea or brand archetype.",
+          "maxLength": 80
+        },
+        "ideaCompletions": {
+          "type": "integer",
+          "description": "Completed Genre 01 quizzes."
+        },
+        "brandCompletions": {
+          "type": "integer",
+          "description": "Completed Genre 02 quizzes."
+        },
+        "verifiedReferrals": {
+          "type": "integer",
+          "description": "Count of verified new-visitor referral completions."
+        },
+        "highestMilestone": {
+          "type": "string",
+          "description": "Highest Brand Ambassador referral milestone unlocked.",
+          "enum": [
+            "none",
+            "the_spark",
+            "the_amplifier",
+            "the_brand_ambassador",
+            "the_growth_catalyst",
+            "the_legend_maker"
+          ]
+        },
+        "lastVerifiedVisitorId": {
+          "type": "string",
+          "description": "Visitor ID associated with the most recent verified referral increment.",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when entry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": [
+        "participantId",
+        "alias",
+        "isPublic",
+        "latestGenre",
+        "latestResultTitle",
+        "ideaCompletions",
+        "brandCompletions",
+        "verifiedReferrals",
+        "highestMilestone",
+        "lastVerifiedVisitorId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReferralClaim": {
+      "title": "ReferralClaim",
+      "description": "Deduplicated record ensuring each visitor can only count once per referrer upon completing a quiz.",
+      "type": "object",
+      "properties": {
+        "referrerId": {
+          "type": "string",
+          "description": "Referring participant identifier.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visitorId": {
+          "type": "string",
+          "description": "New visitor identifier completing the quiz.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "genre": {
+          "type": "string",
+          "description": "Quest or quiz genre completed by the referred visitor.",
+          "enum": ["quest", "idea", "brand"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the verified referral completion."
+        }
+      },
+      "required": ["referrerId", "visitorId", "genre", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized hackathon administrator role record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address.",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Admin role assignment.",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "Append-only anonymous event stream readable exclusively by verified admins."
+    },
+    "/leaderboard_entries/{participantId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Optional anonymous achievement profiles; list queries enforce isPublic == true."
+    },
+    "/referral_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ReferralClaim" },
+      "description": "Immutable claim documents keyed as {referrerId}__{visitorId} preventing self-referrals and duplicate referral counts."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin role records protected by verified admin checks."
+    }
+  }
+}

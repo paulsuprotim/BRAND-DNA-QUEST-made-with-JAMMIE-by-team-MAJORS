@@ -1,4 +1,44 @@
-import { PersonalityArchetype } from '../types/quiz';
+import { ArchetypeId, ArchetypePalette, ShareFormat } from '../types/quiz';
+
+export interface ShareCardExportData {
+  primaryName: string;
+  secondaryName: string;
+  headline: string;
+  description: string;
+  keywords: [string, string, string];
+  palette: ArchetypePalette;
+  motif: ArchetypeId;
+  filenameSlug: string;
+  referralUrl: string;
+  format: ShareFormat;
+}
+
+export const SHARE_FORMAT_SPECS: Record<
+  ShareFormat,
+  { width: number; height: number; label: string; dimensionsText: string; aspectClass: string }
+> = {
+  story: {
+    width: 1080,
+    height: 1920,
+    label: 'Instagram Story',
+    dimensionsText: '1080 × 1920',
+    aspectClass: 'aspect-[9/16]',
+  },
+  feed: {
+    width: 1080,
+    height: 1350,
+    label: 'Instagram Feed',
+    dimensionsText: '1080 × 1350',
+    aspectClass: 'aspect-[4/5]',
+  },
+  linkedin: {
+    width: 1200,
+    height: 1200,
+    label: 'LinkedIn',
+    dimensionsText: '1200 × 1200',
+    aspectClass: 'aspect-square',
+  },
+};
 
 function wrapText(
   ctx: CanvasRenderingContext2D,
@@ -6,11 +46,13 @@ function wrapText(
   x: number,
   y: number,
   maxWidth: number,
-  lineHeight: number
+  lineHeight: number,
+  maxLines = 6
 ): number {
   const words = text.split(' ');
   let line = '';
   let currentY = y;
+  let lineCount = 0;
 
   for (let i = 0; i < words.length; i++) {
     const testLine = line ? `${line} ${words[i]}` : words[i];
@@ -19,11 +61,15 @@ function wrapText(
       ctx.fillText(line, x, currentY);
       line = words[i];
       currentY += lineHeight;
+      lineCount += 1;
+      if (lineCount >= maxLines) {
+        return currentY;
+      }
     } else {
       line = testLine;
     }
   }
-  if (line) {
+  if (line && lineCount < maxLines) {
     ctx.fillText(line, x, currentY);
     currentY += lineHeight;
   }
@@ -51,19 +97,20 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
-function drawArchetypeEmblem(
+function drawCardMotif(
   ctx: CanvasRenderingContext2D,
-  archetype: PersonalityArchetype,
+  motif: ArchetypeId,
+  palette: ArchetypePalette,
   centerX: number,
   centerY: number,
   scale: number
 ) {
-  const { cardAccent, cardSecondary, cardText } = archetype.palette;
+  const { cardAccent, cardSecondary, cardText } = palette;
   ctx.save();
   ctx.translate(centerX - 60 * scale, centerY - 60 * scale);
   ctx.scale(scale, scale);
 
-  switch (archetype.motif) {
+  switch (motif) {
     case 'disruptor': {
       ctx.strokeStyle = cardAccent;
       ctx.lineWidth = 3;
@@ -274,13 +321,9 @@ function drawArchetypeEmblem(
   ctx.restore();
 }
 
-/**
- * Renders a crisp 1080x1920 (9:16 Instagram Story) PNG for the archetype
- * using the Jammie typography and visual identity, then triggers download.
- */
-export async function downloadResultCardPng(archetype: PersonalityArchetype): Promise<void> {
-  const width = 1080;
-  const height = 1920;
+export async function downloadShareCardPng(data: ShareCardExportData): Promise<void> {
+  const spec = SHARE_FORMAT_SPECS[data.format];
+  const { width, height } = spec;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -294,54 +337,60 @@ export async function downloadResultCardPng(archetype: PersonalityArchetype): Pr
     try {
       await document.fonts.ready;
     } catch {
-      // Proceed cleanly even if custom webfont loading failed offline
+      // Proceed cleanly
     }
   }
 
   const { cardBg, cardAccent, cardSecondary, cardText, cardMutedText, badgeBg, badgeText } =
-    archetype.palette;
+    data.palette;
 
-  // Base 9:16 background
+  const isCompactHeight = height <= 1350;
+  const padX = Math.round(width * 0.09);
+  const contentWidth = width - padX * 2;
+
   ctx.fillStyle = cardBg;
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle geometric ambient shapes
+  // Ambient geometric circles
   ctx.save();
   ctx.globalAlpha = 0.14;
   ctx.fillStyle = cardAccent;
   ctx.beginPath();
-  ctx.arc(width * 0.88, height * 0.14, 240, 0, Math.PI * 2);
+  ctx.arc(width * 0.88, height * 0.14, isCompactHeight ? 180 : 240, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = cardSecondary;
   ctx.beginPath();
-  ctx.arc(width * 0.12, height * 0.84, 280, 0, Math.PI * 2);
+  ctx.arc(width * 0.12, height * 0.85, isCompactHeight ? 200 : 280, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 
-  // Outer editorial frame hairline
+  // Outer frame
   ctx.strokeStyle = cardText;
   ctx.globalAlpha = 0.2;
   ctx.lineWidth = 3;
-  drawRoundedRect(ctx, 56, 56, width - 112, height - 112, 48);
+  drawRoundedRect(ctx, 48, 48, width - 96, height - 96, 44);
   ctx.stroke();
   ctx.globalAlpha = 1;
 
-  // Top JetBrains Mono micro label
+  // Header metadata
+  const headerY = isCompactHeight ? 118 : 156;
   ctx.fillStyle = cardMutedText;
-  ctx.font = '500 26px "JetBrains Mono", monospace';
+  ctx.font = '500 24px "JetBrains Mono", monospace';
   ctx.textAlign = 'left';
-  ctx.fillText('BRAND DNA', 112, 160);
+  ctx.fillText('BRAND DNA QUEST', padX, headerY);
 
   ctx.fillStyle = cardAccent;
   ctx.textAlign = 'right';
-  ctx.fillText('BRAND ARCHETYPE', width - 112, 160);
+  ctx.fillText('10 CHECKPOINTS · 10 SPARKS', width - padX, headerY);
   ctx.textAlign = 'left';
 
-  // Emblem surface tile
+  // Emblem tile
+  const emblemSize = isCompactHeight ? 150 : 220;
+  const emblemY = isCompactHeight ? 160 : 220;
   ctx.save();
-  ctx.fillStyle = archetype.palette.surfaceTint;
-  drawRoundedRect(ctx, 112, 240, 250, 250, 44);
+  ctx.fillStyle = data.palette.surfaceTint;
+  drawRoundedRect(ctx, padX, emblemY, emblemSize, emblemSize, 36);
   ctx.fill();
   ctx.strokeStyle = cardText;
   ctx.globalAlpha = 0.16;
@@ -349,83 +398,132 @@ export async function downloadResultCardPng(archetype: PersonalityArchetype): Pr
   ctx.stroke();
   ctx.restore();
 
-  drawArchetypeEmblem(ctx, archetype, 237, 365, 1.8);
+  drawCardMotif(
+    ctx,
+    data.motif,
+    data.palette,
+    padX + emblemSize / 2,
+    emblemY + emblemSize / 2,
+    isCompactHeight ? 1.15 : 1.6
+  );
 
-  // Accent bar under emblem
+  // Secondary archetype tag beside emblem
+  const badgeBoxX = padX + emblemSize + 30;
+  ctx.fillStyle = cardMutedText;
+  ctx.font = '500 20px "JetBrains Mono", monospace';
+  ctx.fillText('PRIMARY ARCHETYPE', badgeBoxX, emblemY + 52);
+
   ctx.fillStyle = cardAccent;
-  drawRoundedRect(ctx, 112, 540, 128, 12, 6);
+  ctx.font = '700 28px "Hanken Grotesk", system-ui, sans-serif';
+  ctx.fillText(`Secondary: ${data.secondaryName}`, badgeBoxX, emblemY + 98);
+
+  // Accent bar
+  const barY = emblemY + emblemSize + (isCompactHeight ? 28 : 42);
+  ctx.fillStyle = cardAccent;
+  drawRoundedRect(ctx, padX, barY, 118, 10, 5);
   ctx.fill();
 
-  // Archetype Name (Sofia Sans Extra Condensed)
+  // Primary Archetype Title
+  const titleSize = isCompactHeight ? 116 : 146;
   ctx.fillStyle = cardText;
-  ctx.font = '900 148px "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif';
-  ctx.fillText(archetype.name, 112, 695);
+  ctx.font = `900 ${titleSize}px "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif`;
+  let cursorY = wrapText(ctx, data.primaryName.toUpperCase(), padX, barY + titleSize * 0.96, contentWidth, titleSize * 0.9, 2);
 
-  // Tagline (Hanken Grotesk)
+  // Headline
   ctx.fillStyle = cardSecondary;
-  ctx.font = '700 42px "Hanken Grotesk", system-ui, sans-serif';
-  let nextY = wrapText(ctx, archetype.tagline, 112, 785, width - 224, 54);
+  ctx.font = `700 ${isCompactHeight ? 32 : 38}px "Hanken Grotesk", system-ui, sans-serif`;
+  cursorY = wrapText(ctx, data.headline, padX, cursorY + (isCompactHeight ? 8 : 14), contentWidth, isCompactHeight ? 42 : 48, 2);
 
-  // Description (Hanken Grotesk)
+  // Description
   ctx.fillStyle = cardMutedText;
-  ctx.font = '400 37px "Hanken Grotesk", system-ui, sans-serif';
-  nextY = wrapText(ctx, archetype.description, 112, nextY + 42, width - 224, 54);
+  ctx.font = `400 ${isCompactHeight ? 27 : 33}px "Hanken Grotesk", system-ui, sans-serif`;
+  cursorY = wrapText(
+    ctx,
+    data.description,
+    padX,
+    cursorY + (isCompactHeight ? 16 : 26),
+    contentWidth,
+    isCompactHeight ? 38 : 46,
+    4
+  );
 
-  // Hairline divider before keywords
-  const keywordsY = Math.max(nextY + 60, 1200);
+  // Keywords
+  const footerTop = height - (isCompactHeight ? 326 : 410);
+  const keywordsDividerY = Math.min(Math.max(cursorY + 22, footerTop - 160), footerTop - 135);
+
   ctx.strokeStyle = cardText;
   ctx.globalAlpha = 0.22;
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(112, keywordsY);
-  ctx.lineTo(width - 112, keywordsY);
+  ctx.moveTo(padX, keywordsDividerY);
+  ctx.lineTo(width - padX, keywordsDividerY);
   ctx.stroke();
   ctx.globalAlpha = 1;
 
-  // Three Keywords
   ctx.fillStyle = cardMutedText;
-  ctx.font = '500 24px "JetBrains Mono", monospace';
-  ctx.fillText('THREE PERSONALITY KEYWORDS', 112, keywordsY + 56);
+  ctx.font = '500 22px "JetBrains Mono", monospace';
+  ctx.fillText('THREE PERSONALITY KEYWORDS', padX, keywordsDividerY + 44);
 
   ctx.fillStyle = cardText;
-  ctx.font = '700 40px "Hanken Grotesk", system-ui, sans-serif';
-  ctx.fillText(archetype.keywords.join('  ·  '), 112, keywordsY + 118);
+  ctx.font = `700 ${isCompactHeight ? 32 : 38}px "Hanken Grotesk", system-ui, sans-serif`;
+  ctx.fillText(data.keywords.join('  ·  '), padX, keywordsDividerY + 94);
 
-  // Bottom viral loop & Jammie attribution + waitlist CTA pill
+  // Bottom invitation & referral URL
   ctx.strokeStyle = cardText;
   ctx.globalAlpha = 0.22;
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(112, 1495);
-  ctx.lineTo(width - 112, 1495);
+  ctx.moveTo(padX, footerTop);
+  ctx.lineTo(width - padX, footerTop);
   ctx.stroke();
   ctx.globalAlpha = 1;
 
   ctx.fillStyle = cardAccent;
-  ctx.font = '900 50px "Fraunces", Georgia, serif';
-  ctx.fillText("What's Your Brand DNA?", 112, 1585);
+  ctx.font = `900 ${isCompactHeight ? 40 : 48}px "Fraunces", Georgia, serif`;
+  ctx.fillText('Discover Your Brand DNA', padX, footerTop + 68);
 
   ctx.fillStyle = cardText;
-  ctx.font = '500 34px "Hanken Grotesk", system-ui, sans-serif';
-  ctx.fillText('Discover yours in 60 seconds.', 112, 1645);
+  ctx.font = `500 ${isCompactHeight ? 26 : 32}px "Hanken Grotesk", system-ui, sans-serif`;
+  ctx.fillText('10 Checkpoints · Team MAJORS · Next Bet 2026', padX, footerTop + 114);
 
-  // Waitlist CTA button graphic
+  // CTA pill graphic + Made with Jammie (measured dynamically)
+  const btnY = footerTop + (isCompactHeight ? 146 : 166);
+  const ctaLabel = 'START YOUR JOURNEY →';
+  ctx.font = `700 ${isCompactHeight ? 23 : 26}px "Hanken Grotesk", system-ui, sans-serif`;
+  const ctaTextWidth = ctx.measureText(ctaLabel).width;
+  const pillWidth = Math.min(contentWidth - 220, Math.ceil(ctaTextWidth + 64));
+  const pillHeight = isCompactHeight ? 66 : 74;
+
   ctx.fillStyle = badgeBg;
-  drawRoundedRect(ctx, 112, 1690, 520, 84, 42);
+  drawRoundedRect(ctx, padX, btnY, pillWidth, pillHeight, pillHeight / 2);
   ctx.fill();
 
   ctx.fillStyle = badgeText;
-  ctx.font = '700 30px "Hanken Grotesk", system-ui, sans-serif';
-  ctx.fillText('Join the Jammie Waitlist  →', 160, 1742);
+  ctx.textAlign = 'center';
+  ctx.fillText(ctaLabel, padX + pillWidth / 2, btnY + (isCompactHeight ? 41 : 46));
 
   ctx.fillStyle = cardMutedText;
-  ctx.font = '500 24px "JetBrains Mono", monospace';
-  ctx.fillText('MADE WITH JAMMIE', 112, 1828);
+  ctx.font = '500 20px "JetBrains Mono", monospace';
+  ctx.textAlign = 'right';
+  ctx.fillText('MADE WITH JAMMIE', width - padX, btnY + (isCompactHeight ? 40 : 45));
+  ctx.textAlign = 'left';
+
+  // Tracked URL reference
+  let shortRef = data.referralUrl;
+  try {
+    const u = new URL(data.referralUrl);
+    shortRef = `${u.host}${u.search}`.slice(0, 64);
+  } catch {
+    shortRef = data.referralUrl.slice(0, 64);
+  }
+  ctx.fillStyle = cardMutedText;
+  ctx.font = '500 18px "JetBrains Mono", monospace';
+  ctx.fillText(`REF: ${shortRef}`, padX, height - 84);
 
   const dataUrl = canvas.toDataURL('image/png');
   const link = document.createElement('a');
   link.href = dataUrl;
-  link.download = `brand-dna-${archetype.id}.png`;
+  link.download = `brand-dna-quest-${data.filenameSlug}-${data.format}.png`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

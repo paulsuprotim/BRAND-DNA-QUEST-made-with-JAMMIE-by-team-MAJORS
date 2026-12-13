@@ -53,20 +53,83 @@
 @keyframes float3d {
   0%,
   100% {
-    transform: translate3d(0, 0px, 0) rotateX(0deg) rotateY(0deg);
+    transform: translate3d(0, 0px, 0);
   }
   50% {
-    transform: translate3d(0, -6px, 8px) rotateX(1.5deg) rotateY(-1.5deg);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
-.preserve-3d {
-  transform-style: preserve-3d;
+@keyframes adventurer-idle {
+  0%,
+  100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2px) scaleY(1.02);
+  }
 }
 
-.float-3d-subtle {
-  animation: float3d 5.5s ease-in-out infinite;
-  transform-style: preserve-3d;
+@keyframes adventurer-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes adventurer-cheer {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.05);
+  }
+}
+
+@keyframes leg-swing-a {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes leg-swing-b {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes scarf-flutter {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(10%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
