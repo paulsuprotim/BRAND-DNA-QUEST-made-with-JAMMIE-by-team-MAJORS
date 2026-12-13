@@ -1,150 +1,117 @@
-# 🧬 Brand DNA — Made with Jammie
+<div align="center">
 
-> Discover your brand personality in under 60 seconds.
+# 🧬 BRAND DNA QUEST
 
-**Brand DNA** is a playful, interactive brand personality discovery experience built for the **Jammie Hackathon**.
+### Walk the road. Collect Brand Sparks. Discover your brand's DNA.
 
-Answer five quick questions, discover your brand's unique personality, and generate a personalised result card that you can share with friends and your social network.
+An interactive brand-personality quiz told as a 10-checkpoint adventure. Choose your path, reach the summit, and reveal the archetypes behind your brand.
 
-Our goal is simple: turn brand discovery into an engaging, shareable experience that introduces more people to Jammie.
+<img src="assets/readme/brand-dna-quest-3d.gif" alt="Textured 3D Brand DNA Quest map with an adventurer traveling through ten checkpoints" width="100%" />
 
----
+**Made for The Next Bet Hackathon 2026 · Team MAJORS · Made with [Jammie](https://jammie.ai/)**
 
-## 🚀 The Idea
-
-People love discovering things about themselves and sharing those discoveries.
-
-We wanted to bring that experience into the world of branding.
-
-Brand DNA transforms brand personality discovery into a quick and entertaining quiz. Instead of simply asking users to visit a waitlist, we give them something interesting to experience and share first.
-
-**Discover → Personalise → Share → Explore Jammie**
+</div>
 
 ---
 
-## ✨ Key Features
+## The quest
 
-- 🧠 **Interactive Personality Quiz** — Five quick questions to discover your brand identity.
-- 🎭 **Eight Brand Personalities** — Discover which personality best represents your brand.
-- 🎨 **Personalised Result Cards** — Get a unique, visually engaging brand personality card.
-- 📱 **Mobile-First Experience** — Designed for a smooth experience on mobile devices.
-- 🔗 **Shareable Results** — Share your result and invite friends to discover their own Brand DNA.
-- ⚡ **Quick Discovery** — Get your result in under 60 seconds.
-- ❤️ **Made with Jammie** — Introduces users to Jammie's brand ecosystem and waitlist.
+Brand DNA Quest turns a personality quiz into a virtual road trip. An adventurer moves from landmark to landmark as you answer ten multiple-choice questions. Collect all ten Brand Sparks to reach the summit and unlock your brand's leading personality.
 
----
+The trail is entirely in the app: no real-world walking or location tracking is needed.
 
-## 🎭 The Eight Brand Personalities
+## What you can do
 
-| Personality | Identity |
-|---|---|
-| Disruptor | Bold, fearless and revolutionary |
-| Visionary | Imaginative, ambitious and future-focused |
-| Connector | Friendly, human and community-driven |
-| Innovator | Inventive, curious and experimental |
-| Guardian | Reliable, secure and trustworthy |
-| Creator | Artistic, expressive and original |
-| Strategist | Analytical, focused and intelligent |
-| Explorer | Adventurous, independent and curious |
+- **Travel ten checkpoints** — Answer a brand scenario at each stop, from The Gateway to The Legacy Summit.
+- **Meet your archetypes** — See your primary and secondary match among eight distinct brand personalities.
+- **Collect Brand Sparks** — Watch your progress build along the animated adventure road.
+- **Keep your place** — Pause, resume, or restart your quest. Progress is saved in your browser.
+- **Share your result** — Create a result card for Story, Feed, or LinkedIn and share a quest link with friends.
+- **Explore the 3D world** — Three.js ambience, a custom adventurer, illustrated landmarks, motion, and optional sound effects bring the map to life.
+- **View campaign insights** — A protected admin dashboard can display analytics, referrals, and leaderboard activity when Firebase is configured.
+- **Control analytics** — Use the in-app privacy controls to opt out of analytics collection.
 
----
+## The ten checkpoints
 
-## 🎯 Our Mission
+| # | Landmark | Brand question theme |
+|---:|---|---|
+| 01 | The Gateway | Entering a crowded market |
+| 02 | The Customer Village | Responding to a customer problem |
+| 03 | The Creative Market | Launching a product |
+| 04 | The Future Bridge | The future your brand wants to build |
+| 05 | The Promise Garden | The feeling your brand leaves behind |
+| 06 | The Strategy Station | Meeting an unexpected opportunity |
+| 07 | The Challenge Tower | Responding to critical feedback |
+| 08 | The Discovery Forest | Reaching a new audience |
+| 09 | The Innovation Workshop | Helping a creative team move forward |
+| 10 | The Legacy Summit | What your brand should be remembered for |
 
-To make brand discovery more engaging, accessible and shareable.
+## The eight archetypes
 
-We believe every brand has a personality. Brand DNA helps people explore that identity through a simple interactive experience.
+**Disruptor · Visionary · Connector · Innovator · Guardian · Creator · Strategist · Explorer**
 
-We also aim to create an organic discovery loop where every shared result can introduce another person to Brand DNA and Jammie.
+Each answer awards one point to its mapped archetype. The highest score becomes your primary archetype, and the runner-up becomes your secondary. Ties favor the archetype selected most recently; any remaining tie follows the app's fixed archetype order.
 
----
+## Run it locally
 
-## 🛠️ Tech Stack
+### Requirements
 
-- React
-- TypeScript
-- CSS
-- Google AI Studio (development assistance)
+- Node.js and npm
 
-*Update this section to reflect the actual technologies used in the final implementation.*
-
----
-
-## ⚙️ Getting Started
-
-Follow these steps to run the project locally.
-
-### 1. Clone the repository
+### Setup
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/brand-dna-jammie.git
-```
-
-### 2. Open the project folder
-
-```bash
-cd brand-dna-jammie
-```
-
-### 3. Install dependencies
-
-```bash
+git clone https://github.com/paulsuprotim/BRAND-DNA-QUEST-made-with-JAMMIE-by-team-MAJORS.git
+cd BRAND-DNA-QUEST-made-with-JAMMIE-by-team-MAJORS
 npm install
-```
-
-### 4. Start the development server
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local address shown in the terminal. Vite uses port `3000` by default.
 
----
+### Available scripts
 
-## 📈 Our Growth Strategy
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the production app into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run the TypeScript type check |
 
-Brand DNA is designed around a simple sharing loop:
+## Firebase and Jammie setup
 
-1. A user opens Brand DNA.
-2. They complete the five-question quiz.
-3. They receive a personalised brand personality.
-4. They share their result card.
-5. Friends open the shared link.
-6. Friends discover their own Brand DNA.
-7. Users get introduced to Jammie's waitlist.
+The Firebase web configuration is read from `firebase-applet-config.json`. To use your own Firebase project, replace that configuration, enable the Firebase services used by the app, and deploy the rules in `firestore.rules`. Admin access is protected by Firebase Authentication and Firestore rules; review those rules before deploying changes.
 
-**The goal is to turn every result into a potential new discovery.**
+The official Jammie website is configured in `src/config/jammie.ts`. The waitlist URL is intentionally left blank until the official tracked URL is supplied; set `JAMMIE_WAITLIST_URL` there to enable the waitlist destination.
 
----
+## Built with
 
-## 🏆 Built for The Next Bet Hackathon
+- React 19 and TypeScript
+- Vite 8 and Tailwind CSS 4
+- Three.js and Motion
+- Firebase Authentication and Cloud Firestore
+- Lucide icons
 
-This project was developed as part of **The Next Bet Hackathon**, with a focus on building a creative, shareable web experience that helps Jammie attract attention and grow its waitlist.
+## Project layout
 
-We are a team of five first-year B.Tech students exploring how creativity, technology and user experience can come together to solve a real growth challenge.
+```text
+src/
+├── components/       # Adventure, quiz, result, sharing, and admin UI
+├── config/           # Jammie links and campaign settings
+├── data/             # Checkpoints and archetype definitions
+├── services/         # Analytics, referral, and leaderboard services
+└── utils/            # Scoring, achievements, export, and sound helpers
+```
 
----
+## Privacy and attribution
 
-## 👥 Team
+Quest progress is stored in browser local storage so a player can resume later. Analytics and leaderboard features use Firebase; the privacy controls include an analytics opt-out. See `src/components/PrivacyModal.tsx`, `src/services/analytics.ts`, and `firestore.rules` for implementation details.
 
-**Project:** Brand DNA  
-**Hackathon:** The Next Bet  
-**Challenge Company:** Jammie  
-**Team Size:** 5 Members
+Brand DNA Quest is an independent hackathon project created by Team MAJORS to explore a shareable brand-discovery experience and introduce people to Jammie. It is not an official Jammie product or feature.
 
----
+<div align="center">
 
-## ⚠️ Disclaimer
+**Make your choices · Collect the sparks · Reveal your Brand DNA**
 
-Brand DNA is an independent hackathon project created to support discovery of Jammie.
+</div>
 
-It is not an official Jammie product or feature.
-
----
-
-<p align="center">
-  **Discover your DNA. Define your identity. Share your personality.**
-  
-  *Made with Jammie ❤️*
-</p>
