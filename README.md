@@ -4,6 +4,14 @@
 
 ### Walk the road. Collect Brand Sparks. Discover your brand's DNA.
 
+<p>
+  <a href="https://brand-dna-quest-made-with-jammie-by-team-majors.netlify.app/"><strong>🌐 Live Demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://brand-dna-made-with-jammie.ai.studio"><strong>✨ Open in AI Studio</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/paulsuprotim/BRAND-DNA-QUEST-made-with-JAMMIE-by-team-MAJORS"><strong>💻 GitHub Repository</strong></a>
+</p>
+
 An interactive brand-personality quiz told as a 10-checkpoint adventure. Choose your path, reach the summit, and reveal the archetypes behind your brand.
 
 <img src="assets/readme/brand-dna-quest-3d.gif" alt="Textured 3D Brand DNA Quest map with an adventurer traveling through ten checkpoints" width="100%" />
